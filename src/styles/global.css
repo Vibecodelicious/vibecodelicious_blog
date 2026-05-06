@@ -354,6 +354,11 @@ blockquote {
 .prose h2 { margin-top: 1.6em; }
 .prose h3 { margin-top: 1.4em; }
 .prose ul, .prose ol { padding-left: 1.4em; }
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
 
 .back-link {
   display: inline-block;
