@@ -1,0 +1,76 @@
+---
+// Single-color chunky pixel logo. Each letter is a 5x7 bitmap rendered as SVG rects.
+const FONT: Record<string, string[]> = {
+  V: ['10001','10001','10001','10001','10001','01010','00100'],
+  I: ['01110','00100','00100','00100','00100','00100','01110'],
+  B: ['11110','10001','10001','11110','10001','10001','11110'],
+  E: ['11111','10000','10000','11110','10000','10000','11111'],
+  C: ['01111','10000','10000','10000','10000','10000','01111'],
+  O: ['01110','10001','10001','10001','10001','10001','01110'],
+  D: ['11110','10001','10001','10001','10001','10001','11110'],
+  L: ['10000','10000','10000','10000','10000','10000','11111'],
+  U: ['10001','10001','10001','10001','10001','10001','01110'],
+  S: ['01111','10000','10000','01110','00001','00001','11110'],
+};
+
+interface Props {
+  text?: string;
+  /** Pixel size in CSS px (per bitmap cell) */
+  px?: number;
+  color?: string;
+  class?: string;
+}
+
+const {
+  text = 'VIBECODELICIOUS',
+  px = 10,
+  color = '#000',
+  class: className = '',
+} = Astro.props;
+
+const letters = text.toUpperCase().split('').filter((c) => FONT[c]);
+const charWidth = 5;
+const charHeight = 7;
+const letterGap = 1;
+const totalCols = letters.length * charWidth + (letters.length - 1) * letterGap;
+const totalRows = charHeight;
+
+type Rect = { x: number; y: number };
+const rects: Rect[] = [];
+letters.forEach((ch, idx) => {
+  const bitmap = FONT[ch];
+  const baseX = idx * (charWidth + letterGap);
+  bitmap.forEach((row, ry) => {
+    for (let cx = 0; cx < row.length; cx++) {
+      if (row[cx] === '1') {
+        rects.push({ x: baseX + cx, y: ry });
+      }
+    }
+  });
+});
+
+const w = totalCols * px;
+const h = totalRows * px;
+---
+
+<svg
+  class={`pixel-logo-svg ${className}`}
+  width={w}
+  height={h}
+  viewBox={`0 0 ${totalCols} ${totalRows}`}
+  shape-rendering="crispEdges"
+  aria-label={text}
+  role="img"
+>
+  {rects.map((r) => (
+    <rect x={r.x} y={r.y} width={1} height={1} fill={color} />
+  ))}
+</svg>
+
+<style>
+  .pixel-logo-svg {
+    display: block;
+    height: auto;
+    max-width: 100%;
+  }
+</style>

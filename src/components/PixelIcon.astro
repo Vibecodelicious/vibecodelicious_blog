@@ -1,0 +1,79 @@
+---
+// Tetromino / pixel sprite icon used next to each post title.
+// Black-on-white only. Each glyph is a 4x4 bitmap.
+
+type Glyph = 't-piece' | 'l-piece' | 'square' | 'cross' | 'zigzag' | 'long-bar';
+
+interface Props {
+  glyph?: Glyph;
+  size?: number;
+  class?: string;
+}
+
+const { glyph = 't-piece', size = 48, class: className = '' } = Astro.props;
+
+const SHAPES: Record<Glyph, string[]> = {
+  't-piece': [
+    '0000',
+    '1110',
+    '0100',
+    '0000',
+  ],
+  'l-piece': [
+    '1000',
+    '1000',
+    '1100',
+    '0000',
+  ],
+  'square': [
+    '0000',
+    '0110',
+    '0110',
+    '0000',
+  ],
+  'cross': [
+    '0100',
+    '1110',
+    '0100',
+    '0000',
+  ],
+  'zigzag': [
+    '0110',
+    '1100',
+    '0000',
+    '0000',
+  ],
+  'long-bar': [
+    '1111',
+    '0000',
+    '0000',
+    '0000',
+  ],
+};
+
+const bitmap = SHAPES[glyph];
+const cells: { x: number; y: number }[] = [];
+bitmap.forEach((row, y) => {
+  for (let x = 0; x < row.length; x++) {
+    if (row[x] === '1') cells.push({ x, y });
+  }
+});
+---
+
+<svg
+  class={`pixel-icon ${className}`}
+  width={size}
+  height={size}
+  viewBox="0 0 4 4"
+  shape-rendering="crispEdges"
+  role="img"
+  aria-label={`${glyph} sprite`}
+>
+  {cells.map((c) => (
+    <rect x={c.x} y={c.y} width={1} height={1} fill="#000" />
+  ))}
+</svg>
+
+<style>
+  .pixel-icon { display: block; }
+</style>

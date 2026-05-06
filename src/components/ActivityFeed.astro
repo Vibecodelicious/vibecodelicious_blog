@@ -1,0 +1,22 @@
+---
+const activity = [
+  { ts: '03:14', html: '<b>build</b> shipped v0.1.0' },
+  { ts: '02:47', html: '<b>commit</b> &mdash; "fix the staircase"' },
+  { ts: '01:09', html: '<b>listen</b> &mdash; CRT hum, loop B' },
+  { ts: '00:22', html: '<b>todo</b> &mdash; bottle the vibe' },
+];
+---
+
+<aside class="page-aside">
+  <div class="activity">
+    <h4 class="activity-title">Activity</h4>
+    <ul>
+      {activity.map((a) => (
+        <li>
+          <span class="ts">{a.ts}</span>
+          <span class="ev" set:html={a.html}></span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</aside>

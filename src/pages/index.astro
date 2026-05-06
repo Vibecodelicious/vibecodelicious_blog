@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import ActivityFeed from '../components/ActivityFeed.astro';
+import Footer from '../components/Footer.astro';
+import PostCard from '../components/PostCard.astro';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+
+<Layout title="vibecodelicious — a blog">
+  <Header />
+
+  <section class="page-main posts">
+    {posts.map((post) => <PostCard post={post} />)}
+  </section>
+
+  <ActivityFeed />
+
+  <Footer />
+</Layout>
