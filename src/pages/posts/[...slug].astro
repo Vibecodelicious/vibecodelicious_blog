@@ -38,7 +38,7 @@ const dateLabel = pubDate.toLocaleDateString('en-US', {
         <h1 style="margin-bottom:8px;">{title}</h1>
         <p class="meta" style="font-family:var(--f-mono);font-size:0.78rem;color:var(--muted);margin:0;display:flex;gap:12px;flex-wrap:wrap;letter-spacing:0.02em;">
           <time datetime={pubDate.toISOString()}>{dateLabel}</time>
-          {tags.map((t) => <span class="tag" style="background:#000;color:#fff;padding:0 6px;font-size:0.95em;">#{t}</span>)}
+          {tags.map((t) => <span class="tag" style="background:var(--ink);color:var(--bg);padding:0 6px;font-size:0.95em;">#{t}</span>)}
         </p>
       </div>
     </header>

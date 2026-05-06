@@ -8,8 +8,8 @@
 
 :root {
   --bg:   #ffffff;
-  --ink:  #000000;
-  --rule: #000000;
+  --ink:  #222222;
+  --rule: #222222;
   --muted:#5a5a5a;
 
   --f-pixel: 'Silkscreen', 'Courier New', monospace;
@@ -19,7 +19,8 @@
      the cap-height of one VIBECODELICIOUS letter so the stair reads as chunky. */
   --block: 60px;
 
-  --shadow: 0 12px 28px rgba(0, 0, 0, 0.10), 0 2px 6px rgba(0, 0, 0, 0.06);
+  --shadow: 0 12px 28px color-mix(in srgb, var(--ink) 10%, transparent),
+            0 2px 6px  color-mix(in srgb, var(--ink) 6%,  transparent);
 }
 
 * { box-sizing: border-box; }
@@ -38,8 +39,8 @@ html, body {
 }
 
 ::selection {
-  background: #000;
-  color: #fff;
+  background: var(--ink);
+  color: var(--bg);
 }
 
 a {
@@ -49,8 +50,8 @@ a {
   text-underline-offset: 3px;
 }
 a:hover {
-  background: #000;
-  color: #fff;
+  background: var(--ink);
+  color: var(--bg);
   text-decoration: none;
 }
 
@@ -73,17 +74,17 @@ code, pre {
   font-size: 0.95em;
 }
 :not(pre) > code {
-  background: #000;
-  color: #fff;
+  background: var(--ink);
+  color: var(--bg);
   padding: 0 6px;
 }
 pre {
-  background: #000;
-  color: #fff;
+  background: var(--ink);
+  color: var(--bg);
   padding: 14px 18px;
   overflow-x: auto;
   margin: 1.2em 0;
-  border: 2px solid #000;
+  border: 2px solid var(--ink);
 }
 pre code { background: none; color: inherit; padding: 0; }
 
@@ -92,13 +93,13 @@ hr {
   height: 4px;
   background: repeating-linear-gradient(
     90deg,
-    #000 0, #000 8px, transparent 8px, transparent 16px
+    var(--ink) 0, var(--ink) 8px, transparent 8px, transparent 16px
   );
   margin: 1.6em 0;
 }
 
 blockquote {
-  border-left: 6px solid #000;
+  border-left: 6px solid var(--ink);
   padding: 0.2em 0 0.2em 1em;
   margin: 1.2em 0;
   color: var(--muted);
@@ -116,8 +117,8 @@ blockquote {
 .page-frame {
   /* drop-shadow on the parent so the shadow follows the clip-path
      of the .page AND the disconnected floating pixels equally. */
-  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.10))
-          drop-shadow(0 2px 4px rgba(0, 0, 0, 0.06));
+  filter: drop-shadow(0 14px 24px color-mix(in srgb, var(--ink) 10%, transparent))
+          drop-shadow(0 2px 4px  color-mix(in srgb, var(--ink) 6%,  transparent));
   margin: 56px auto;
   max-width: 1100px;
   padding: 0 24px;
@@ -286,7 +287,7 @@ blockquote {
   font-size: 0.78rem;
   line-height: 1.45;
   padding-bottom: 12px;
-  border-bottom: 1px dashed #000;
+  border-bottom: 1px dashed var(--ink);
 }
 .activity li:last-child { border-bottom: 0; padding-bottom: 0; }
 .activity .ts {
@@ -315,7 +316,7 @@ blockquote {
 .post-card .glyph { width: 40px; height: 40px; margin-top: 4px; }
 .post-card h2 { margin: 0 0 6px; font-size: 1.4rem; }
 .post-card h2 a { text-decoration: none; }
-.post-card h2 a:hover { background: #000; color: #fff; }
+.post-card h2 a:hover { background: var(--ink); color: var(--bg); }
 .post-card .meta {
   font-family: var(--f-mono);
   font-size: 0.78rem;
@@ -327,8 +328,8 @@ blockquote {
   letter-spacing: 0.02em;
 }
 .post-card .meta .tag {
-  background: #000;
-  color: #fff;
+  background: var(--ink);
+  color: var(--bg);
   padding: 0 6px;
   font-size: 0.95em;
 }
@@ -360,10 +361,10 @@ blockquote {
   font-size: 0.78rem;
   margin-bottom: 18px;
   text-decoration: none;
-  border: 2px solid #000;
+  border: 2px solid var(--ink);
   padding: 4px 10px;
 }
-.back-link:hover { background: #000; color: #fff; }
+.back-link:hover { background: var(--ink); color: var(--bg); }
 
 /* ─────────────────────────────────────────────────────────
    Footer
@@ -396,7 +397,7 @@ blockquote {
     padding: calc(2 * var(--block)) calc(1.4 * var(--block));
   }
   .page-main { border-right: 0; padding-right: 0; }
-  .page-aside { padding-left: 0; padding-top: calc(1.5 * var(--block)); border-top: 2px solid #000; margin-top: calc(1.5 * var(--block)); }
+  .page-aside { padding-left: 0; padding-top: calc(1.5 * var(--block)); border-top: 2px solid var(--ink); margin-top: calc(1.5 * var(--block)); }
   .activity { border-left: 0; padding-left: 0; padding-top: calc(1 * var(--block)); }
   .page-footer { padding-left: calc(3 * var(--block)); }
 }
