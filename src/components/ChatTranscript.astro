@@ -1,0 +1,119 @@
+---
+type Entry = {
+  role: 'user' | 'assistant';
+  type: 'text' | 'reasoning' | 'internal_note' | 'tool_call';
+  text?: string;
+  visibility?: 'internal';
+  tool?: string;
+  status?: string;
+  input?: Record<string, unknown>;
+  output?: string;
+  output_excerpt?: string;
+  output_stats?: Record<string, number>;
+};
+
+interface Props {
+  transcript: {
+    title: string;
+    use_case?: string;
+    entries: Entry[];
+  };
+}
+
+const { transcript } = Astro.props;
+
+// How many lines of tool output to show before "Show more". Picked so
+// trivial outputs render fully and large ones get truncated with a hinge.
+const OUTPUT_PREVIEW_LINES = 3;
+
+function previewAndRest(text: string) {
+  const lines = text.split('\n');
+  if (lines.length <= OUTPUT_PREVIEW_LINES) {
+    return { preview: text, rest: '' };
+  }
+  return {
+    preview: lines.slice(0, OUTPUT_PREVIEW_LINES).join('\n'),
+    rest:    lines.slice(OUTPUT_PREVIEW_LINES).join('\n'),
+  };
+}
+
+function formatInput(input: Record<string, unknown>): Array<[string, string]> {
+  return Object.entries(input).map(([k, v]) => {
+    if (Array.isArray(v)) return [k, v.join(', ')];
+    if (typeof v === 'string') return [k, v];
+    return [k, JSON.stringify(v)];
+  });
+}
+---
+
+<div class="transcript">
+  {transcript.use_case && (
+    <p class="transcript-use-case">{transcript.use_case}</p>
+  )}
+
+  <ol class="transcript-entries">
+    {transcript.entries.map((e) => {
+      const isInternal = e.visibility === 'internal' || e.type === 'reasoning' || e.type === 'internal_note';
+      const isPrune    = e.type === 'tool_call' && e.tool === 'context-bonsai-prune';
+      const classes = [
+        'entry',
+        `entry-${e.role}`,
+        `entry-type-${e.type}`,
+        isInternal && 'entry-internal',
+        isPrune    && 'entry-prune',
+      ].filter(Boolean).join(' ');
+
+      return (
+        <li class={classes}>
+          <span class="entry-tag">
+            {e.role}
+            {e.type !== 'text' && <> · {e.type.replace(/_/g, ' ')}</>}
+            {e.tool && <> · {e.tool}</>}
+          </span>
+
+          {e.type === 'text' && e.text && (
+            <div class="entry-body">{e.text}</div>
+          )}
+
+          {(e.type === 'reasoning' || e.type === 'internal_note') && e.text && (
+            <div class="entry-body entry-internal-body">{e.text}</div>
+          )}
+
+          {e.type === 'tool_call' && (
+            <div class="tool-call">
+              {isPrune && <div class="prune-banner">PRUNE</div>}
+
+              {e.input && (
+                <dl class="tool-input">
+                  {formatInput(e.input).map(([k, v]) => (
+                    <Fragment>
+                      <dt>{k}</dt>
+                      <dd>{v}</dd>
+                    </Fragment>
+                  ))}
+                </dl>
+              )}
+
+              {(e.output || e.output_excerpt) && (() => {
+                const raw = e.output ?? e.output_excerpt ?? '';
+                const { preview, rest } = previewAndRest(raw);
+                return (
+                  <div class="tool-output">
+                    <div class="tool-output-label">output</div>
+                    <pre class="tool-output-preview">{preview}</pre>
+                    {rest && (
+                      <details class="tool-output-more">
+                        <summary>Show more</summary>
+                        <pre class="tool-output-rest">{rest}</pre>
+                      </details>
+                    )}
+                  </div>
+                );
+              })()}
+            </div>
+          )}
+        </li>
+      );
+    })}
+  </ol>
+</div>

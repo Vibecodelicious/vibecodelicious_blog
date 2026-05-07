@@ -7,6 +7,8 @@ glyph: "cross"
 accent: "plum"
 ---
 
+import ChatExamples from '../../components/ChatExamples.astro';
+
 *Or, Better Than a 1M Context Window.*
 
 ![A gray Context Bonsai illustration.](/images/context-bonsai-gpt5-5-gray.png)
@@ -34,6 +36,15 @@ So the session has a chance to stay cleaner as it grows. Solved problems can mov
 The LLM is given guidance about what should stay in the context. Any uncompleted goals stay. Unresolved work stays. Initial orientation discussion setting up the purpose for the session stays. Any clearly stated rules or guidelines about how to operate stay.
 
 Otherwise, oldest content is prioritized for removal. The LLM is occasionally fed an ephemeral system message inviting it to consider whether there are any completed tasks or threads that can be pruned away. You get to have a session that is tighter, more focused on the task that actually needs to be done, and the session lasts significantly longer before hitting the auto-compaction wall.
+
+## What it looks like in use
+
+Below are three real prune events captured from sessions where I used Context
+Bonsai. Each one is a snippet of conversation around a single
+`context-bonsai-prune` call — what triggered it, what the model decided to
+keep, and what it archived. Click a title to expand it.
+
+<ChatExamples />
 
 ## Try it
 

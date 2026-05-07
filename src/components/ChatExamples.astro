@@ -1,0 +1,31 @@
+---
+import ChatTranscript from './ChatTranscript.astro';
+import completedTaskTransition from '../data/context-bonsai-examples/completed-task-transition-prune.json';
+import debuggingPath           from '../data/context-bonsai-examples/debugging-path-prune.json';
+import selfInitiated           from '../data/context-bonsai-examples/self-initiated-heavy-segment-prune.json';
+
+const examples = [
+  completedTaskTransition,
+  debuggingPath,
+  selfInitiated,
+];
+
+// <details name="..."> makes opening one auto-close the others — native
+// exclusive accordion, no JS. Widely supported (Chrome 120+, Firefox 132+,
+// Safari 17.4+).
+const groupName = 'context-bonsai-examples';
+---
+
+<div class="examples-accordion">
+  {examples.map((ex, i) => (
+    <details class="example" name={groupName} open={i === 0}>
+      <summary>
+        <span class="example-marker" aria-hidden="true">▸</span>
+        <span class="example-title">{ex.title}</span>
+      </summary>
+      <div class="example-body">
+        <ChatTranscript transcript={ex} />
+      </div>
+    </details>
+  ))}
+</div>

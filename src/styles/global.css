@@ -402,6 +402,213 @@ blockquote {
   height: auto;
 }
 
+/* ─────────────────────────────────────────────────────────
+   Chat transcript widget — used in posts to embed real
+   coding-harness conversation snippets.
+   ───────────────────────────────────────────────────────── */
+
+.examples-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 1.6em 0;
+}
+
+.example {
+  border: 2px solid var(--ink);
+  background: var(--bg);
+}
+.example > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 10px 14px;
+  font-family: var(--f-pixel);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  user-select: none;
+}
+.example > summary::-webkit-details-marker { display: none; }
+.example .example-marker {
+  display: inline-block;
+  transition: transform 120ms ease;
+  font-family: var(--f-mono);
+}
+.example[open] .example-marker { transform: rotate(90deg); }
+.example > summary:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+.example .example-body {
+  border-top: 2px solid var(--ink);
+  padding: 14px;
+}
+
+.transcript-use-case {
+  font-style: italic;
+  color: var(--muted);
+  margin: 0 0 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--ink);
+}
+
+.transcript-entries {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.entry {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.entry-tag {
+  font-family: var(--f-pixel);
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* role / type framing */
+.entry-user .entry-body {
+  border-left: 4px solid var(--ink);
+  padding: 4px 0 4px 12px;
+}
+.entry-assistant.entry-type-text .entry-body {
+  padding: 4px 0;
+}
+.entry-body {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* internal / reasoning entries — visible but dimmed */
+.entry-internal {
+  opacity: 0.65;
+}
+.entry-internal-body {
+  font-style: italic;
+  color: var(--muted);
+  border-left: 2px dashed var(--muted);
+  padding-left: 12px;
+}
+
+/* tool calls — card with input + output */
+.tool-call {
+  border: 1px solid var(--ink);
+  padding: 10px 12px;
+  background: color-mix(in srgb, var(--ink) 3%, transparent);
+}
+.tool-input {
+  display: grid;
+  grid-template-columns: minmax(80px, max-content) 1fr;
+  column-gap: 12px;
+  row-gap: 4px;
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+}
+.tool-input dt {
+  font-family: var(--f-pixel);
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  align-self: start;
+  padding-top: 1px;
+}
+.tool-input dd {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.tool-output {
+  border-top: 1px dashed var(--ink);
+  padding-top: 8px;
+  font-size: 0.78rem;
+}
+.tool-output-label {
+  font-family: var(--f-pixel);
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.tool-output-preview,
+.tool-output-rest {
+  margin: 0;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 8px 10px;
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-x: auto;
+  border: 0;
+}
+.tool-output-more {
+  margin-top: 6px;
+}
+.tool-output-more > summary {
+  cursor: pointer;
+  font-family: var(--f-pixel);
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: inline-block;
+  padding: 2px 6px;
+  border: 1px solid var(--ink);
+  user-select: none;
+}
+.tool-output-more > summary::-webkit-details-marker { display: none; }
+.tool-output-more > summary:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+.tool-output-more[open] > summary::after {
+  content: ' (less)';
+  color: var(--muted);
+}
+.tool-output-more .tool-output-rest {
+  margin-top: 4px;
+}
+
+/* prune tool — distinct treatment since it's the focus of the post */
+.entry-prune .tool-call {
+  border: 2px solid var(--ink);
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  position: relative;
+}
+.prune-banner {
+  position: absolute;
+  top: -10px;
+  left: 8px;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--f-pixel);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  padding: 2px 8px;
+}
+.entry-prune .tool-input {
+  margin-top: 6px;
+}
+
 .back-link {
   display: inline-block;
   font-family: var(--f-mono);
