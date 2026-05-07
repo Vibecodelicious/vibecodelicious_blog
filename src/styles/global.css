@@ -291,17 +291,20 @@ blockquote {
 }
 .activity li:last-child { border-bottom: 0; padding-bottom: 0; }
 .activity .ts {
+  display: block;
   color: var(--muted);
-  flex: 0 0 auto;
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+  margin-bottom: 2px;
 }
 .activity .ev { min-width: 0; word-break: break-word; }
 .activity .ev b { font-weight: 700; }
 .activity .ev a { text-decoration: underline; }
 
-/* Icon-row layout: glyph | timestamp | event text */
+/* Icon-row layout: glyph | (timestamp above, event below) */
 .activity-item {
   display: flex;
-  align-items: baseline;
+  align-items: flex-start;
   gap: 8px;
 }
 .activity-item .glyph-slot {
@@ -309,20 +312,24 @@ blockquote {
   width: 18px;
   height: 18px;
   display: inline-block;
-  align-self: center;
+  margin-top: 2px;
   color: var(--ink);
 }
+.activity-item .content {
+  flex: 1 1 auto;
+  min-width: 0;
+}
 
-/* Loading skeleton — pale bars where glyph/ts/ev will land. */
+/* Loading skeleton — pale bars where ts/ev will land. */
 .activity-skeleton .glyph-slot,
 .activity-skeleton .ts-slot,
 .activity-skeleton .ev-slot {
   background: color-mix(in srgb, var(--muted) 30%, transparent);
-  height: 0.78rem;
-  display: inline-block;
+  display: block;
 }
-.activity-skeleton .ts-slot { width: 32px; }
-.activity-skeleton .ev-slot { flex: 1 1 auto; }
+.activity-skeleton .glyph-slot { height: 18px; width: 18px; }
+.activity-skeleton .ts-slot    { height: 0.6rem; width: 60%; margin-bottom: 4px; }
+.activity-skeleton .ev-slot    { height: 0.78rem; width: 100%; }
 
 /* Error / empty states */
 .activity-error,

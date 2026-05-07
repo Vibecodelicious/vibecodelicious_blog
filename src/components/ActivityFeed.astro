@@ -20,8 +20,10 @@ const glyphData = Object.fromEntries(
       {Array.from({ length: MAX_ITEMS }).map(() => (
         <li class="activity-item activity-skeleton" aria-hidden="true">
           <span class="glyph-slot"></span>
-          <span class="ts-slot"></span>
-          <span class="ev-slot"></span>
+          <div class="content">
+            <span class="ts-slot"></span>
+            <span class="ev-slot"></span>
+          </div>
         </li>
       ))}
     </ul>
@@ -57,17 +59,14 @@ const glyphData = Object.fromEntries(
     return `<svg class="pixel-icon" width="${size}" height="${size}" viewBox="0 0 4 4" shape-rendering="crispEdges" aria-hidden="true">${rects}</svg>`;
   }
 
-  function fmtTime(iso) {
-    const d = new Date(iso);
-    return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
-  }
-
   function renderItems(items) {
     list.innerHTML = items.map(it => `
       <li class="activity-item">
         <span class="glyph-slot">${renderGlyph(it.glyph)}</span>
-        <span class="ts">${it.ts}</span>
-        <span class="ev"><b>${it.verb}</b> <a href="https://github.com/${it.repo}" target="_blank" rel="noopener noreferrer">${it.repo}</a></span>
+        <div class="content">
+          <time class="ts" datetime="${it.iso}">${it.iso}</time>
+          <span class="ev"><b>${it.verb}</b> <a href="https://github.com/${it.repo}" target="_blank" rel="noopener noreferrer">${it.repo}</a></span>
+        </div>
       </li>
     `).join('');
     list.setAttribute('aria-busy', 'false');
@@ -94,7 +93,7 @@ const glyphData = Object.fromEntries(
         .filter(e => e.repo?.name)
         .slice(0, MAX_ITEMS)
         .map(e => ({
-          ts: fmtTime(e.created_at),
+          iso: e.created_at,
           verb: verb(e.type),
           repo: e.repo.name,
           glyph: pickGlyph(e.repo.name),
