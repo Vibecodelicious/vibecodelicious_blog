@@ -1,22 +1,108 @@
 ---
-const activity = [
-  { ts: '03:14', html: '<b>build</b> shipped v0.1.0' },
-  { ts: '02:47', html: '<b>commit</b> &mdash; "fix the staircase"' },
-  { ts: '01:09', html: '<b>listen</b> &mdash; CRT hum, loop B' },
-  { ts: '00:22', html: '<b>todo</b> &mdash; bottle the vibe' },
-];
+import { cellsFor, type Glyph } from '../data/glyphs';
+import { REPO_ICONS, TETROMINOES } from '../data/repo-icons';
+
+const MAX_ITEMS = 7;
+const USER = 'shawnjgoff';
+
+const referencedGlyphs: Glyph[] = Array.from(
+  new Set<Glyph>([...TETROMINOES, ...Object.values(REPO_ICONS)]),
+);
+const glyphData = Object.fromEntries(
+  referencedGlyphs.map((g) => [g, cellsFor(g)]),
+);
 ---
 
 <aside class="page-aside">
   <div class="activity">
     <h4 class="activity-title">Activity</h4>
-    <ul>
-      {activity.map((a) => (
-        <li>
-          <span class="ts">{a.ts}</span>
-          <span class="ev" set:html={a.html}></span>
+    <ul id="activity-list" aria-live="polite" aria-busy="true">
+      {Array.from({ length: MAX_ITEMS }).map(() => (
+        <li class="activity-item activity-skeleton" aria-hidden="true">
+          <span class="glyph-slot"></span>
+          <span class="ts-slot"></span>
+          <span class="ev-slot"></span>
         </li>
       ))}
     </ul>
   </div>
 </aside>
+
+<script id="glyph-data"   type="application/json" set:html={JSON.stringify(glyphData)} />
+<script id="repo-icons"   type="application/json" set:html={JSON.stringify(REPO_ICONS)} />
+<script id="tetrominoes"  type="application/json" set:html={JSON.stringify(TETROMINOES)} />
+<script is:inline define:vars={{ USER, MAX_ITEMS }}>
+  const ENDPOINT = `https://api.github.com/users/${USER}/events/public?per_page=30`;
+
+  const GLYPHS      = JSON.parse(document.getElementById('glyph-data').textContent);
+  const REPO_ICONS  = JSON.parse(document.getElementById('repo-icons').textContent);
+  const TETROMINOES = JSON.parse(document.getElementById('tetrominoes').textContent);
+
+  const list = document.getElementById('activity-list');
+
+  function pickGlyph(repo) {
+    if (REPO_ICONS[repo]) return REPO_ICONS[repo];
+    return TETROMINOES[Math.floor(Math.random() * TETROMINOES.length)];
+  }
+
+  function verb(type) {
+    return (type ?? 'event').replace(/Event$/, '').toLowerCase() || 'event';
+  }
+
+  function renderGlyph(name, size = 18) {
+    const cells = GLYPHS[name] ?? [];
+    const rects = cells
+      .map(c => `<rect x="${c.x}" y="${c.y}" width="1" height="1" fill="currentColor"/>`)
+      .join('');
+    return `<svg class="pixel-icon" width="${size}" height="${size}" viewBox="0 0 4 4" shape-rendering="crispEdges" aria-hidden="true">${rects}</svg>`;
+  }
+
+  function fmtTime(iso) {
+    const d = new Date(iso);
+    return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+  }
+
+  function renderItems(items) {
+    list.innerHTML = items.map(it => `
+      <li class="activity-item">
+        <span class="glyph-slot">${renderGlyph(it.glyph)}</span>
+        <span class="ts">${it.ts}</span>
+        <span class="ev"><b>${it.verb}</b> <a href="https://github.com/${it.repo}" target="_blank" rel="noopener noreferrer">${it.repo}</a></span>
+      </li>
+    `).join('');
+    list.setAttribute('aria-busy', 'false');
+  }
+
+  function renderError() {
+    list.innerHTML = `<li class="activity-error">Activity unavailable</li>`;
+    list.setAttribute('aria-busy', 'false');
+  }
+
+  function renderEmpty() {
+    list.innerHTML = `<li class="activity-empty">No recent activity.</li>`;
+    list.setAttribute('aria-busy', 'false');
+  }
+
+  (async () => {
+    try {
+      const res = await fetch(ENDPOINT, {
+        headers: { Accept: 'application/vnd.github+json' },
+      });
+      if (!res.ok) throw new Error(`status ${res.status}`);
+      const events = await res.json();
+      const items = events
+        .filter(e => e.repo?.name)
+        .slice(0, MAX_ITEMS)
+        .map(e => ({
+          ts: fmtTime(e.created_at),
+          verb: verb(e.type),
+          repo: e.repo.name,
+          glyph: pickGlyph(e.repo.name),
+        }));
+      if (items.length === 0) renderEmpty();
+      else renderItems(items);
+    } catch {
+      renderError();
+    }
+  })();
+</script>

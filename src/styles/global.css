@@ -291,11 +291,46 @@ blockquote {
 }
 .activity li:last-child { border-bottom: 0; padding-bottom: 0; }
 .activity .ts {
-  display: inline-block;
-  margin-right: 8px;
   color: var(--muted);
+  flex: 0 0 auto;
 }
+.activity .ev { min-width: 0; word-break: break-word; }
 .activity .ev b { font-weight: 700; }
+.activity .ev a { text-decoration: underline; }
+
+/* Icon-row layout: glyph | timestamp | event text */
+.activity-item {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.activity-item .glyph-slot {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  display: inline-block;
+  align-self: center;
+  color: var(--ink);
+}
+
+/* Loading skeleton — pale bars where glyph/ts/ev will land. */
+.activity-skeleton .glyph-slot,
+.activity-skeleton .ts-slot,
+.activity-skeleton .ev-slot {
+  background: color-mix(in srgb, var(--muted) 30%, transparent);
+  height: 0.78rem;
+  display: inline-block;
+}
+.activity-skeleton .ts-slot { width: 32px; }
+.activity-skeleton .ev-slot { flex: 1 1 auto; }
+
+/* Error / empty states */
+.activity-error,
+.activity-empty {
+  font-style: italic;
+  color: var(--muted);
+  border-bottom: 0;
+}
 
 /* ─────────────────────────────────────────────────────────
    Post list
