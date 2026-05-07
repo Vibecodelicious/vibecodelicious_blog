@@ -27,7 +27,7 @@ Some models have a larger context window, but that's not all it's cracked up to 
 
 What if all this could be improved? What if we could just tell the LLM, "hey, you can just forget all that build output," and magically that content was removed from the context? Even better, what if the LLM itself realized this and just did it automatically? What if after a long debugging session, the LLM finally fixed a difficult issue, then before it moves on, it prunes away that lengthy debug session and just leaves behind a summary of the important bits it figured out?
 
-That is why I made Context Bonsai. The idea is simple. Let the model archive older completed parts of the conversation, leave behind a compact summary placeholder, and bring the full details back later if they become relevant again. That keeps old junk out of the active prompt without throwing it away completely.
+That is why I made [Context Bonsai](https://github.com/Vibecodelicious/context-bonsai-agents). The idea is simple. Let the model archive older completed parts of the conversation, leave behind a compact summary placeholder, and bring the full details back later if they become relevant again. That keeps old junk out of the active prompt without throwing it away completely.
 
 So the session has a chance to stay cleaner as it grows. Solved problems can move out of the way. The important thread stays visible. Archived details are still there when they are actually needed.
 
