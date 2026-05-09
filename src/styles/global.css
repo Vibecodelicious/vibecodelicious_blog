@@ -479,6 +479,16 @@ blockquote {
   text-transform: uppercase;
   color: var(--muted);
 }
+.entry-icon {
+  /* Ensure the U+FE0E variation selector keeps the glyph monochrome
+     even on platforms whose default emoji font would render in color. */
+  font-family: 'Segoe UI Symbol', 'Apple Symbols', 'Symbola', sans-serif;
+  font-size: 0.95rem;
+  line-height: 1;
+  margin-right: 6px;
+  vertical-align: -2px;
+  letter-spacing: 0;
+}
 
 /* role / type framing */
 .entry-user .entry-body {

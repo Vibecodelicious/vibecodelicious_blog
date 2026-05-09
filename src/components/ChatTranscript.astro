@@ -66,6 +66,7 @@ function formatInput(input: Record<string, unknown>): Array<[string, string]> {
       return (
         <li class={classes}>
           <span class="entry-tag">
+            <span class="entry-icon" aria-hidden="true">{e.role === 'user' ? '🧑︎' : '🤖︎'}</span>
             {e.role}
             {e.type !== 'text' && <> · {e.type.replace(/_/g, ' ')}</>}
             {e.tool && <> · {e.tool}</>}
