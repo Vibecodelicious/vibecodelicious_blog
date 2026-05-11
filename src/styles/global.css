@@ -658,8 +658,17 @@ blockquote {
       "main"
       "aside"
       "footer";
-    padding: calc(2 * var(--block)) calc(1.4 * var(--block));
+    /* Top padding is 3 blocks (vs 2 at desktop) so the header sits
+       fully below the TR staircase region instead of trying to
+       coexist with it horizontally. The single-column layout means
+       there's no activity feed in the right column either, so the
+       staircase becomes pure decoration at the top of the page. */
+    padding: calc(3 * var(--block)) calc(1.4 * var(--block));
   }
+  /* Header no longer needs to leave room for the staircase, since
+     it now lives below the staircase region. Drop the right
+     padding so the logo uses the full content width. */
+  .page-header { padding-right: 0; }
   .page-main { border-right: 0; padding-right: 0; }
   .page-aside { padding-left: 0; padding-top: calc(1.5 * var(--block)); border-top: 2px solid var(--ink); margin-top: calc(1.5 * var(--block)); }
   .activity { border-left: 0; padding-left: 0; padding-top: calc(1 * var(--block)); }
@@ -668,4 +677,23 @@ blockquote {
 @media (max-width: 540px) {
   :root { --block: 32px; }
   .post-card { grid-template-columns: 1fr; }
+
+  /* Tool-call input rows: at desktop these are a two-column grid
+     (label | value). On phones the value column is so narrow the
+     text shreds. Stack them vertically — label on its own line,
+     value gets the full container width. */
+  .tool-input {
+    grid-template-columns: 1fr;
+    row-gap: 2px;
+  }
+  .tool-input dt { margin-top: 6px; }
+  .tool-input dt:first-of-type { margin-top: 0; }
+
+  /* Footer: the 3-block left padding (96px) at desktop is there to
+     clear the bottom-left staircase. On a 390px viewport that eats
+     a quarter of the page width and shreds the footer copy. Drop it
+     to zero — the existing 1-block padding-bottom already keeps
+     content above the staircase top edge, so horizontal clearance
+     is unnecessary. */
+  .page-footer { padding-left: 0; }
 }
